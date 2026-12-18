@@ -19,7 +19,7 @@ import { useScrollToSection } from "@/hooks/scroll-to-section";
 
 const navLinks = [
   { name: "Services", path: "#services" },
-  { name: "Portfolio", path: "/portfolio" },
+  // { name: "Portfolio", path: "/portfolio" },
   { name: "Approach", path: "#approach" },
   { name: "FAQ", path: "#faq" },
   { name: "Contact", path: "/contact" },
