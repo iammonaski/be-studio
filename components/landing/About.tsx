@@ -7,10 +7,10 @@ import { useScrollToSection } from "@/hooks/scroll-to-section";
 
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
 
-const alignmentBars = [
-  { label: "Audience fit", offset: "left-[18%] w-[64%]" },
-  { label: "Market position", offset: "left-[28%] w-[58%]" },
-  { label: "Brand perception", offset: "left-[12%] w-[76%]" },
+const discoveryMetrics = [
+  { label: "Audience clarity", score: "96%", width: "w-[96%]" },
+  { label: "Market positioning", score: "90%", width: "w-[90%]" },
+  { label: "Brand perception", score: "94%", width: "w-[94%]" },
 ];
 
 export const About = () => {
@@ -71,16 +71,18 @@ export const About = () => {
             </div>
 
             <div className="flex flex-col justify-center border-t border-slate-100 bg-slate-50/70 p-6 sm:col-span-5 sm:border-t-0 sm:border-l">
-              <div className="space-y-4">
-                {alignmentBars.map((item) => (
-                  <div key={item.label} className="space-y-1.5">
+              <div className="space-y-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_4px_rgba(15,23,42,0.03)]">
+                {discoveryMetrics.map((metric) => (
+                  <div key={metric.label} className="space-y-1.5">
                     <div className="flex items-center justify-between text-[11px] font-medium text-slate-600">
-                      <span>{item.label}</span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-cyan-600" />
+                      <span>{metric.label}</span>
+                      <span className="font-semibold tabular-nums text-slate-900">
+                        {metric.score}
+                      </span>
                     </div>
-                    <div className="relative h-2 w-full overflow-hidden rounded-full bg-slate-200/75">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
                       <div
-                        className={`absolute top-0 bottom-0 rounded-full bg-gradient-to-r from-dark-accent to-cyan-700 transition-all duration-500 ${item.offset}`}
+                        className={`h-full rounded-full bg-cyan-700 ${metric.width}`}
                       />
                     </div>
                   </div>
