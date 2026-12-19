@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, TrendingUp, Target, Zap, Check } from 'lucide-react'
 import Link from 'next/link'
 import { SectionEyebrow } from '@/components/services/SectionEyebrow'
@@ -52,8 +53,11 @@ const stats = [
   { stat: '50+', label: 'Brands transformed' },
 ]
 
+const easeOut = [0.23, 1, 0.32, 1] as const
+
 const Pricing = () => {
   const [selectedGoal, setSelectedGoal] = useState<string>('discover')
+  const shouldReduceMotion = useReducedMotion()
   const selected = goals.find(g => g.id === selectedGoal) || goals[0]
 
   return (
@@ -73,68 +77,94 @@ const Pricing = () => {
 
         {/* ── Selector Tabs ── */}
         <div className="mt-14 flex flex-col sm:flex-row gap-3">
-          {goals.map((goal) => (
-            <button
-              key={goal.id}
-              onClick={() => setSelectedGoal(goal.id)}
-              className={`relative flex-1 text-left px-5 py-4 rounded-2xl border transition-all duration-200 hover:cursor-pointer group ${
-                selectedGoal === goal.id
-                  ? 'bg-dark-accent border-dark-accent text-white'
-                  : 'bg-white border-slate-200 text-slate-900 hover:border-slate-400'
-              }`}
-            >
-              {goal.recommended && selectedGoal !== goal.id && (
-                <span className="absolute -top-2.5 right-3 rounded-full bg-blue-accent px-2.5 py-0.5 text-[10px] font-semibold text-white tracking-wide">
-                  Popular
+          {goals.map((goal) => {
+            const isSelected = selectedGoal === goal.id
+            return (
+              <button
+                key={goal.id}
+                type="button"
+                onClick={() => setSelectedGoal(goal.id)}
+                className={`relative flex-1 text-left px-5 py-4 rounded-2xl border transition-[border-color,transform] duration-200 active:scale-[0.985] hover:cursor-pointer group ${
+                  isSelected
+                    ? 'border-dark-accent text-white'
+                    : 'bg-white border-slate-200 text-slate-900 hover:border-slate-400'
+                }`}
+              >
+                {isSelected && (
+                  <motion.span
+                    layoutId="pricing-goal-active"
+                    aria-hidden="true"
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { duration: 0.26, ease: easeOut }
+                    }
+                    className="absolute inset-0 rounded-2xl bg-dark-accent"
+                  />
+                )}
+                {goal.recommended && !isSelected && (
+                  <span className="absolute -top-2.5 right-3 z-10 rounded-full bg-blue-accent px-2.5 py-0.5 text-[10px] font-semibold text-white tracking-wide">
+                    Popular
+                  </span>
+                )}
+                <span className="relative z-10 block text-[10px] font-semibold tracking-widest uppercase mb-1 text-slate-400">
+                  {goal.label}
                 </span>
-              )}
-              <span className={`block text-[10px] font-semibold tracking-widest uppercase mb-1 ${selectedGoal === goal.id ? 'text-slate-400' : 'text-slate-400'}`}>
-                {goal.label}
-              </span>
-              <span className={`block text-base font-bold ${selectedGoal === goal.id ? 'text-white' : 'text-slate-900'}`}>
-                {goal.title}
-              </span>
-              <span className={`block text-xs mt-0.5 ${selectedGoal === goal.id ? 'text-slate-300' : 'text-slate-600'}`}>
-                {goal.subtitle}
-              </span>
-            </button>
-          ))}
+                <span className={`relative z-10 block text-base font-bold transition-colors duration-200 ${isSelected ? 'text-white' : 'text-slate-900'}`}>
+                  {goal.title}
+                </span>
+                <span className={`relative z-10 block text-xs mt-0.5 transition-colors duration-200 ${isSelected ? 'text-slate-300' : 'text-slate-600'}`}>
+                  {goal.subtitle}
+                </span>
+              </button>
+            )
+          })}
         </div>
 
         {/* ── Detail Panel ── */}
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-5 gap-6">
 
           {/* Left — Scope */}
-          <div className="lg:col-span-3 border border-slate-200 rounded-2xl p-8 md:p-10 bg-white">
-            <div className="flex items-start justify-between gap-4 flex-wrap">
-              <div>
-                <p className="text-xs text-slate-400 uppercase tracking-widest">{selected.investmentLabel}</p>
-                <p className="font-heading text-4xl font-bold text-slate-900 mt-1">{selected.investment}</p>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600">
-                Scoped to your needs
-              </span>
-            </div>
-
-            <p className="mt-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-6">
-              {selected.description}
-            </p>
-
-            <ul className="mt-6 space-y-3">
-              {selected.services.map((service) => (
-                <li key={service} className="flex items-center gap-3 text-sm text-slate-900">
-                  <span className="flex-shrink-0 h-5 w-5 rounded-full bg-blue-50 flex items-center justify-center">
-                    <Check className="h-3 w-3 text-blue-accent" />
+          <div className="lg:col-span-3 border border-slate-200 rounded-2xl p-8 md:p-10 bg-white overflow-hidden">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={selected.id}
+                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.2, ease: easeOut }}
+              >
+                <div className="flex items-start justify-between gap-4 flex-wrap">
+                  <div>
+                    <p className="text-xs text-slate-400 uppercase tracking-widest">{selected.investmentLabel}</p>
+                    <p className="font-heading text-4xl font-bold text-slate-900 mt-1">{selected.investment}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1 text-xs font-medium text-slate-600">
+                    Scoped to your needs
                   </span>
-                  {service}
-                </li>
-              ))}
-            </ul>
+                </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-100">
-              <p className="text-xs text-slate-400 uppercase tracking-widest">Outcome</p>
-              <p className="mt-1 text-base font-semibold text-slate-900">{selected.outcome}</p>
-            </div>
+                <p className="mt-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-6">
+                  {selected.description}
+                </p>
+
+                <ul className="mt-6 space-y-3">
+                  {selected.services.map((service) => (
+                    <li key={service} className="flex items-center gap-3 text-sm text-slate-900">
+                      <span className="flex-shrink-0 h-5 w-5 rounded-full bg-blue-50 flex items-center justify-center">
+                        <Check className="h-3 w-3 text-blue-accent" />
+                      </span>
+                      {service}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-8 pt-6 border-t border-slate-100">
+                  <p className="text-xs text-slate-400 uppercase tracking-widest">Outcome</p>
+                  <p className="mt-1 text-base font-semibold text-slate-900">{selected.outcome}</p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* Right — CTA */}
