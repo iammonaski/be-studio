@@ -13,7 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/calendly";
 import { useScrollToSection } from "@/hooks/scroll-to-section";
 
@@ -32,7 +32,7 @@ export function Header() {
   const pathname = usePathname();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 8);
+    setIsScrolled(latest > 24);
   });
 
   return (
@@ -41,18 +41,63 @@ export function Header() {
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out",
         isScrolled
-          ? "bg-white/90 backdrop-blur-lg border-b border-slate-200/60 shadow-[0_1px_12px_rgba(0,0,0,0.04)]"
+          ? "bg-white border-b border-slate-200/70 shadow-[0_1px_12px_rgba(0,0,0,0.04)] md:bg-transparent md:border-b-0 md:shadow-none md:px-6 md:pointer-events-none"
           : "bg-white"
       )}
     >
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="flex h-16 md:h-20 items-center justify-between">
+      <div
+        className={cn(
+          "relative mx-auto px-6 transition-all duration-300 ease-out md:pointer-events-auto",
+          isScrolled
+            ? "max-w-6xl md:max-w-3xl lg:max-w-4xl md:rounded-t-none md:rounded-b-[1.5rem] md:bg-white/80 md:backdrop-blur-xl md:px-6 md:drop-shadow-[0_10px_24px_rgba(15,23,42,0.09)]"
+            : "max-w-6xl"
+        )}
+      >
+        {/* MacBook-style concave top-corner ears on desktop scroll */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          className={cn(
+            "pointer-events-none hidden md:block absolute right-full top-0 h-4 w-4 text-white/80 transition-opacity duration-300",
+            isScrolled ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <path
+            fill="currentColor"
+            d="M0 0H16V16C16 7.163 8.837 0 0 0Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          className={cn(
+            "pointer-events-none hidden md:block absolute left-full top-0 h-4 w-4 text-white/80 transition-opacity duration-300",
+            isScrolled ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <path
+            fill="currentColor"
+            d="M16 0H0V16C0 7.163 7.163 0 16 0Z"
+          />
+        </svg>
+
+        <div
+          className={cn(
+            "flex items-center justify-between transition-all duration-300 ease-out",
+            isScrolled ? "h-16 md:h-14" : "h-16 md:h-20"
+          )}
+        >
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="relative w-12 h-12 md:w-14 md:h-14 -ml-3 shrink-0">
+            <div
+              className={cn(
+                "relative -ml-3 shrink-0 transition-all duration-300 ease-out",
+                isScrolled ? "w-11 h-11 md:w-10 md:h-10 md:ml-0" : "w-12 h-12 md:w-14 md:h-14"
+              )}
+            >
               <Image
                 src="/logo_temp.png"
                 alt="BE Graphic Studio"
@@ -68,7 +113,12 @@ export function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-7 lg:gap-9">
+          <nav
+            className={cn(
+              "hidden md:flex items-center transition-all duration-300 ease-out",
+              isScrolled ? "gap-6 lg:gap-7" : "gap-7 lg:gap-9"
+            )}
+          >
             {navLinks.map((link) => {
               const isHash = link.path.startsWith("#");
               const isActive = !isHash && pathname === link.path;
@@ -106,15 +156,29 @@ export function Header() {
 
           {/* Desktop CTA + Mobile trigger */}
           <div className="flex items-center gap-3">
-            {/* Ghost CTA */}
+            {/* Desktop CTA */}
             <a
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-[13px] font-medium text-slate-900 hover:bg-dark-accent hover:text-white hover:border-dark-accent transition-all duration-200"
+              className={cn(
+                "group hidden md:inline-flex items-center gap-2.5 rounded-full border pl-4 pr-1.5 py-1.5 text-[13px] font-medium transition-all duration-300",
+                isScrolled
+                  ? "border-dark-accent bg-dark-accent text-white hover:bg-slate-800 hover:border-slate-800"
+                  : "border-slate-200 bg-white text-slate-900 hover:bg-dark-accent hover:text-white hover:border-dark-accent"
+              )}
             >
-              Let&apos;s Talk
-              <ArrowRight className="h-3.5 w-3.5" />
+              <span>Let&apos;s Talk</span>
+              <span
+                className={cn(
+                  "flex h-6 w-6 items-center justify-center rounded-full transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+                  isScrolled
+                    ? "bg-white text-dark-accent"
+                    : "bg-dark-accent text-white group-hover:bg-white group-hover:text-dark-accent"
+                )}
+              >
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
             </a>
 
             {/* Mobile hamburger */}

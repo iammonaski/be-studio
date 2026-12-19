@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import Script from "next/script";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 const zalando = localFont({
   src: "../fonts/ZalandoSansExpanded.ttf",
@@ -67,6 +68,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${zalando.variable} ${poppins.variable} antialiased`}>
+        <SmoothScroll />
         <Header />
         <main className="mt-16 md:mt-20">{children}</main>
 
