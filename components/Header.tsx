@@ -43,18 +43,46 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out",
         isScrolled
-          ? "bg-white border-b border-slate-200/70 shadow-[0_1px_12px_rgba(0,0,0,0.04)] md:bg-transparent md:border-b-0 md:shadow-none md:pt-3 md:px-6 md:pointer-events-none"
+          ? "bg-white border-b border-slate-200/70 shadow-[0_1px_12px_rgba(0,0,0,0.04)] md:bg-transparent md:border-b-0 md:shadow-none md:px-6 md:pointer-events-none"
           : "bg-white"
       )}
     >
       <div
         className={cn(
-          "mx-auto px-6 transition-all duration-300 ease-out md:pointer-events-auto",
+          "relative mx-auto px-6 transition-all duration-300 ease-out md:pointer-events-auto",
           isScrolled
-            ? "max-w-6xl md:max-w-3xl lg:max-w-4xl md:rounded-full md:bg-white md:border md:border-slate-200/90 md:px-5 md:shadow-[0_10px_30px_rgba(15,23,42,0.08)]"
+            ? "max-w-6xl md:max-w-3xl lg:max-w-4xl md:rounded-t-none md:rounded-b-[1.5rem] md:bg-white/80 md:backdrop-blur-xl md:px-6 md:drop-shadow-[0_10px_24px_rgba(15,23,42,0.09)]"
             : "max-w-6xl"
         )}
       >
+        {/* MacBook-style concave top-corner ears on desktop scroll */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          className={cn(
+            "pointer-events-none hidden md:block absolute right-full top-0 h-4 w-4 text-white/80 transition-opacity duration-300",
+            isScrolled ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <path
+            fill="currentColor"
+            d="M0 0H16V16C16 7.163 8.837 0 0 0Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 16 16"
+          className={cn(
+            "pointer-events-none hidden md:block absolute left-full top-0 h-4 w-4 text-white/80 transition-opacity duration-300",
+            isScrolled ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <path
+            fill="currentColor"
+            d="M16 0H0V16C0 7.163 7.163 0 16 0Z"
+          />
+        </svg>
+
         <div
           className={cn(
             "flex items-center justify-between transition-all duration-300 ease-out",
