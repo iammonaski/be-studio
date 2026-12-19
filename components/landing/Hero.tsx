@@ -128,7 +128,7 @@ export default function Hero() {
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-700">
-                  01 · Brand Analysis
+                  Brand Analysis
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-700" />
               </div>
@@ -180,7 +180,7 @@ export default function Hero() {
 
             <div className="relative flex items-center justify-between">
               <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-200 backdrop-blur-sm">
-                02 · Full Brand Build
+                Full Brand Build
               </span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <ArrowUpRight className="h-4 w-4" />
@@ -205,7 +205,7 @@ export default function Hero() {
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-700">
-                  03 · Identity System
+                  Identity System
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cyan-700" />
               </div>
