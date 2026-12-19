@@ -13,7 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/calendly";
 import { useScrollToSection } from "@/hooks/scroll-to-section";
 
@@ -156,15 +156,29 @@ export function Header() {
 
           {/* Desktop CTA + Mobile trigger */}
           <div className="flex items-center gap-3">
-            {/* Ghost CTA */}
+            {/* Desktop CTA */}
             <a
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-[13px] font-medium text-slate-900 hover:bg-dark-accent hover:text-white hover:border-dark-accent transition-all duration-200"
+              className={cn(
+                "group hidden md:inline-flex items-center gap-2.5 rounded-full border pl-4 pr-1.5 py-1.5 text-[13px] font-medium transition-all duration-300",
+                isScrolled
+                  ? "border-dark-accent bg-dark-accent text-white hover:bg-slate-800 hover:border-slate-800"
+                  : "border-slate-200 bg-white text-slate-900 hover:bg-dark-accent hover:text-white hover:border-dark-accent"
+              )}
             >
-              Let&apos;s Talk
-              <ArrowRight className="h-3.5 w-3.5" />
+              <span>Let&apos;s Talk</span>
+              <span
+                className={cn(
+                  "flex h-6 w-6 items-center justify-center rounded-full transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
+                  isScrolled
+                    ? "bg-white text-dark-accent"
+                    : "bg-dark-accent text-white group-hover:bg-white group-hover:text-dark-accent"
+                )}
+              >
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
             </a>
 
             {/* Mobile hamburger */}
