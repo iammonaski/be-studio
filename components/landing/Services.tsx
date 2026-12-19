@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { CardHoverSurface } from "@/components/services/CardHoverSurface";
 import { SectionEyebrow } from "@/components/services/SectionEyebrow";
 
 type Service = {
@@ -93,35 +94,6 @@ const scaleRow: Service[] = [
 ];
 
 const easeOutExpo = [0.16, 1, 0.3, 1] as const;
-
-function CardHoverSurface() {
-  return (
-    <>
-      {/* Subtle drafting dot-grid revealed on hover */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:14px_14px] opacity-0 transition-opacity duration-300 group-hover:opacity-45"
-      />
-      {/* Print-studio registration crop marks */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-2.5 top-2.5 h-2.5 w-2.5 border-l-[1.5px] border-t-[1.5px] border-dark-accent/70 opacity-0 scale-75 transition-all duration-200 ease-out group-hover:opacity-100 group-hover:scale-100"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-2.5 top-2.5 h-2.5 w-2.5 border-r-[1.5px] border-t-[1.5px] border-dark-accent/70 opacity-0 scale-75 transition-all duration-200 ease-out group-hover:opacity-100 group-hover:scale-100"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b-[1.5px] border-l-[1.5px] border-dark-accent/70 opacity-0 scale-75 transition-all duration-200 ease-out group-hover:opacity-100 group-hover:scale-100"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-2.5 right-2.5 h-2.5 w-2.5 border-b-[1.5px] border-r-[1.5px] border-dark-accent/70 opacity-0 scale-75 transition-all duration-200 ease-out group-hover:opacity-100 group-hover:scale-100"
-      />
-    </>
-  );
-}
 
 export function Services() {
   const shouldReduceMotion = useReducedMotion();

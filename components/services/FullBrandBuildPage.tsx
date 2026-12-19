@@ -1,30 +1,29 @@
 import { DarkCTA } from "@/components/DarkCTA";
+import { CardHoverSurface } from "@/components/services/CardHoverSurface";
 import { SectionEyebrow } from "@/components/services/SectionEyebrow";
 import { ServiceHero } from "@/components/services/ServiceHero";
-import {
-  CheckCircle2,
-  Globe,
-  Layers,
-  Target,
-} from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import Image from "next/image";
 
 export default function FullBrandBuildPage() {
   const corePillars = [
     {
-      icon: Target,
+      tag: "Foundation",
       title: "Strategic Foundation",
       desc: "Deep-dive brand analysis and positioning strategy that defines your unique competitive advantage.",
+      featured: false,
     },
     {
-      icon: Layers,
+      tag: "Identity",
       title: "Visual Identity System",
       desc: "Comprehensive design system including logos, typography, colour palettes, and brand guidelines.",
+      featured: true,
     },
     {
-      icon: Globe,
+      tag: "Launch",
       title: "Market Rollout",
       desc: "Complete marketing asset suite, social media systems, and launch collateral for a global presence.",
+      featured: false,
     },
   ];
 
@@ -68,26 +67,42 @@ export default function FullBrandBuildPage() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {corePillars.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <div
-                  key={pillar.title}
-                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 transition-colors hover:border-blue-accent/40 hover:bg-blue-accent/5 md:p-7"
-                >
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-blue-accent/10 text-cyan-700">
-                    <Icon className="size-5" aria-hidden />
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {corePillars.map((pillar) => (
+              <div
+                key={pillar.title}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border p-6 md:p-7 ${
+                  pillar.featured
+                    ? "border-dark-accent bg-dark-accent text-white shadow-[0_12px_32px_rgba(18,41,51,0.14)]"
+                    : "border-slate-200/90 bg-white text-slate-900 transition-colors duration-300 hover:bg-slate-50/50"
+                }`}
+              >
+                {!pillar.featured && <CardHoverSurface />}
+                <div className="relative">
+                  <span
+                    className={`text-[11px] font-semibold uppercase tracking-[0.18em] ${
+                      pillar.featured ? "text-cyan-300" : "text-cyan-700"
+                    }`}
+                  >
+                    {pillar.tag}
                   </span>
-                  <h3 className="font-heading mt-5 text-lg font-bold text-slate-900">
+                  <h3
+                    className={`font-heading mt-4 text-xl font-bold ${
+                      pillar.featured ? "text-white" : "text-slate-900"
+                    }`}
+                  >
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  <p
+                    className={`mt-2.5 text-sm leading-relaxed ${
+                      pillar.featured ? "text-slate-300" : "text-slate-600"
+                    }`}
+                  >
                     {pillar.desc}
                   </p>
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -121,8 +136,8 @@ export default function FullBrandBuildPage() {
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {exclusiveBenefits.map((benefit) => (
                   <div key={benefit} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-accent/10">
-                      <CheckCircle2 className="size-4 text-cyan-700" aria-hidden />
+                    <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-cyan-50">
+                      <CheckCircle2 className="size-3.5 text-cyan-700" aria-hidden />
                     </span>
                     <span className="text-sm leading-snug font-medium text-slate-700">
                       {benefit}
