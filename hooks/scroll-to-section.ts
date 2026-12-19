@@ -1,30 +1,22 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import { scrollToSection } from "@/utils/scroll-to-section";
 
+/**
+ * Returns a handler that navigates home if needed and smoothly scrolls
+ * to the target section id (or the top of the page when omitted).
+ */
 export function useScrollToSection() {
   const router = useRouter();
   const pathname = usePathname();
 
   return (id?: string) => {
     if (pathname !== "/") {
-      // Navigate home first
       router.push("/");
-
-      setTimeout(() => {
-        if (id) {
-          document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-        } else {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      }, 100);
+      setTimeout(() => scrollToSection(id), 150);
     } else {
-      // Already on home page
-      if (id) {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      scrollToSection(id);
     }
   };
 }
