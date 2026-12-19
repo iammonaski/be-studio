@@ -36,7 +36,7 @@ export default function Hero() {
         };
 
   return (
-    <section className="relative overflow-hidden bg-white pt-14 pb-20 md:pt-20 md:pb-28">
+    <section className="relative overflow-hidden bg-white pt-10 pb-16 md:pt-20 md:pb-28">
       {/* Subtle architectural grid & soft radial fade */}
       <div
         aria-hidden="true"
@@ -64,15 +64,15 @@ export default function Hero() {
         {/* ── Centered Editorial Copy ── */}
         <div className="mx-auto max-w-3xl text-center">
           <motion.div {...fadeUp(0)} className="inline-flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600 shadow-[0_1px_6px_rgba(15,23,42,0.04)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-accent" />
-              Brand Strategy &amp; Identity Studio
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200/90 bg-white/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-600 shadow-[0_1px_6px_rgba(15,23,42,0.04)] sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.18em]">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-accent" />
+              Brand Strategy &amp; Identity
             </span>
           </motion.div>
 
           <motion.h1
             {...fadeUp(0.06)}
-            className="font-heading mt-6 text-[2.35rem] leading-[1.08] font-bold tracking-tight text-slate-900 text-balance sm:text-5xl lg:text-[3.65rem]"
+            className="font-heading mt-4 text-[1.75rem] leading-[1.14] font-bold tracking-tight text-slate-900 sm:mt-6 sm:text-[2.75rem] sm:leading-[1.1] lg:text-[3.65rem] lg:leading-[1.08]"
           >
             Build a stronger brand with{" "}
             <span className="text-cyan-700">clarity</span> and{" "}
@@ -81,7 +81,7 @@ export default function Hero() {
 
           <motion.p
             {...fadeUp(0.12)}
-            className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg"
+            className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:mt-5 sm:text-lg"
           >
             We help growing businesses turn strategy into clear positioning,
             cohesive visual identity, and brand systems built to scale.
@@ -90,13 +90,13 @@ export default function Hero() {
           {/* ── Balanced CTA Pair ── */}
           <motion.div
             {...fadeUp(0.18)}
-            className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row"
+            className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:gap-3.5"
           >
             <a
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex h-12 items-center gap-3 rounded-full bg-dark-accent pl-6 pr-2 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-slate-800"
+              className="group inline-flex h-11 items-center gap-3 rounded-full bg-dark-accent pl-5 pr-1.5 text-sm font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-slate-800 sm:h-12 sm:pl-6 sm:pr-2"
             >
               <span>Book a Discovery Call</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-dark-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -107,7 +107,7 @@ export default function Hero() {
             <button
               type="button"
               onClick={() => scrollToSection("services")}
-              className="group inline-flex h-12 items-center gap-2 rounded-full border border-slate-200 bg-white px-6 text-sm font-semibold text-slate-800 transition-colors duration-200 hover:border-slate-300 hover:bg-slate-50 hover:cursor-pointer"
+              className="group inline-flex h-11 items-center gap-2 rounded-full border border-slate-200 bg-white px-6 text-sm font-semibold text-slate-800 transition-colors duration-200 hover:border-slate-300 hover:bg-slate-50 hover:cursor-pointer sm:h-12"
             >
               <span>Explore Services</span>
               <ArrowDown className="h-4 w-4 text-slate-500 transition-transform duration-200 group-hover:translate-y-0.5" />

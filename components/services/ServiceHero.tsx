@@ -61,22 +61,22 @@ export function ServiceHero({
       <div className="relative mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-3xl text-center">
           <motion.div {...fadeUp(0)} className="inline-flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-600 shadow-[0_1px_6px_rgba(15,23,42,0.04)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-accent" />
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200/90 bg-white/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-600 shadow-[0_1px_6px_rgba(15,23,42,0.04)] sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[11px] sm:tracking-[0.18em]">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-accent" />
               {badge}
             </span>
           </motion.div>
 
           <motion.h1
             {...fadeUp(0.09)}
-            className="font-heading mt-6 text-[2.35rem] font-bold leading-[1.08] tracking-tight text-slate-900 text-balance sm:text-5xl lg:text-[3.5rem]"
+            className="font-heading mt-4 text-[1.75rem] font-bold leading-[1.14] tracking-tight text-slate-900 sm:mt-6 sm:text-[2.75rem] sm:leading-[1.1] lg:text-[3.5rem] lg:leading-[1.08]"
           >
             {title}
           </motion.h1>
 
           <motion.p
             {...fadeUp(0.14)}
-            className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg"
+            className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:mt-5 sm:text-lg"
           >
             {description}
           </motion.p>
