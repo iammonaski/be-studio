@@ -1,13 +1,10 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { BookCallButton } from "@/components/BookCallButton";
 import { DarkCTA } from "@/components/DarkCTA";
 import { SectionEyebrow } from "@/components/services/SectionEyebrow";
-import { motion } from "framer-motion";
-import Link from "next/link";
+import { ServiceHero } from "@/components/services/ServiceHero";
 import {
-  ArrowRight,
   BarChart3,
   CheckCircle2,
   MessageCircle,
@@ -16,12 +13,6 @@ import {
   Users,
   Zap,
 } from "lucide-react";
-
-const fadeUp = {
-  initial: { opacity: 0, y: 12 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.45, ease: "easeOut" as const },
-};
 
 const BrandAnalysisPage = () => {
   const approachSteps = [
@@ -93,79 +84,18 @@ const BrandAnalysisPage = () => {
   return (
     <div className="bg-white">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-dark-accent text-white">
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(35,187,211,0.22),transparent_55%)]"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 opacity-[0.15] bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjA2KSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')]"
-        />
-
-        <div className="relative mx-auto max-w-6xl px-5 pt-16 pb-12 sm:px-8 md:pt-24 md:pb-16">
-          <motion.div
-            {...fadeUp}
-            transition={{ ...fadeUp.transition, delay: 0.05 }}
-            className="inline-flex items-center gap-2 rounded-full border border-blue-accent/30 bg-blue-accent/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-200"
-          >
-            <Zap className="size-3.5" aria-hidden />
-            Clarity First
-          </motion.div>
-
-          <motion.h1
-            {...fadeUp}
-            transition={{ ...fadeUp.transition, delay: 0.12 }}
-            className="font-heading mt-6 max-w-4xl text-[2.6rem] leading-[1.08] font-bold tracking-tight sm:text-5xl md:text-6xl"
-          >
-            Understand where
-            <br />
-            <span className="text-blue-accent">your brand stands.</span>
-          </motion.h1>
-
-          <motion.p
-            {...fadeUp}
-            transition={{ ...fadeUp.transition, delay: 0.19 }}
-            className="mt-6 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base md:text-lg"
-          >
-            Understand where your brand stands, how it is perceived, and where
-            there are opportunities to improve.
-          </motion.p>
-
-          <motion.div
-            {...fadeUp}
-            transition={{ ...fadeUp.transition, delay: 0.26 }}
-            className="mt-8"
-          >
-            <Button
-              asChild
-              size="lg"
-              className="group h-12 rounded-full bg-blue-accent px-7 text-sm font-bold text-white shadow-lg shadow-blue-accent/20 hover:bg-[#3ac8dd]"
-            >
-              <Link href="/contact">
-                Book a discovery call
-                <ArrowRight
-                  className="size-4 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden
-                />
-              </Link>
-            </Button>
-          </motion.div>
-
-          <div className="mt-12 grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/5 px-1 py-5 backdrop-blur-sm sm:px-6">
-            {stats.map((stat) => (
-              <div key={stat.label} className="px-1 text-center sm:px-4">
-                <div className="font-heading text-xl font-bold sm:text-2xl md:text-3xl">
-                  {stat.value}
-                </div>
-                <div className="mx-auto mt-1 max-w-30 text-[10px] leading-snug text-slate-400 sm:text-xs">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceHero
+        badge="Clarity First"
+        title={
+          <>
+            Understand where{" "}
+            <span className="text-cyan-700">your brand stands.</span>
+          </>
+        }
+        description="Understand where your brand stands, how it is perceived, and where there are opportunities to improve."
+        ctaLabel="Book a discovery call"
+        stats={stats}
+      />
 
       {/* WHY ANALYSIS */}
       <section className="py-16 md:py-24">

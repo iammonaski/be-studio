@@ -1,16 +1,13 @@
 import { DarkCTA } from "@/components/DarkCTA";
 import { SectionEyebrow } from "@/components/services/SectionEyebrow";
-import { Button } from "@/components/ui/button";
+import { ServiceHero } from "@/components/services/ServiceHero";
 import {
-  ArrowRight,
   CheckCircle2,
   Globe,
   Layers,
-  Star,
   Target,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 export default function FullBrandBuildPage() {
   const corePillars = [
@@ -43,50 +40,17 @@ export default function FullBrandBuildPage() {
   return (
     <div className="bg-white">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-dark-accent text-white">
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(35,187,211,0.22),transparent_55%)]"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 opacity-[0.15] bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjA2KSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')]"
-        />
-
-        <div className="relative mx-auto max-w-6xl px-5 pt-16 pb-12 sm:px-8 md:pt-24 md:pb-16">
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-accent/30 bg-blue-accent/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-200">
-            <Star className="size-3.5 fill-blue-accent text-blue-accent" aria-hidden />
-            Flagship Experience
-          </span>
-
-          <h1 className="font-heading mt-6 max-w-4xl text-[2.6rem] leading-[1.08] font-bold tracking-tight sm:text-5xl md:text-6xl">
-            The <span className="text-blue-accent italic">Definitive</span>
-            <br /> Brand Foundation
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base md:text-lg">
-            Our most prestigious partnership. A strategic 12-week transformation
-            that takes your brand from its current state to market-leading
-            authority.
-          </p>
-
-          <div className="mt-8">
-            <Button
-              asChild
-              size="lg"
-              className="group h-12 rounded-full bg-blue-accent px-7 text-sm font-bold text-white shadow-lg shadow-blue-accent/20 hover:bg-[#3ac8dd]"
-            >
-              <Link href="/contact">
-                Start Your Project
-                <ArrowRight
-                  className="size-4 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden
-                />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <ServiceHero
+        badge="Flagship Experience"
+        title={
+          <>
+            The <span className="text-cyan-700">Definitive</span> Brand
+            Foundation
+          </>
+        }
+        description="Our most prestigious partnership. A strategic 12-week transformation that takes your brand from its current state to market-leading authority."
+        ctaLabel="Start Your Project"
+      />
 
       {/* PILLARS */}
       <section className="py-16 md:py-24">
