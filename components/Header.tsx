@@ -32,7 +32,7 @@ export function Header() {
   const pathname = usePathname();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    setIsScrolled(latest > 8);
+    setIsScrolled(latest > 24);
   });
 
   return (
@@ -41,18 +41,35 @@ export function Header() {
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out",
         isScrolled
-          ? "bg-white/90 backdrop-blur-lg border-b border-slate-200/60 shadow-[0_1px_12px_rgba(0,0,0,0.04)]"
+          ? "bg-white border-b border-slate-200/70 shadow-[0_1px_12px_rgba(0,0,0,0.04)] md:bg-transparent md:border-b-0 md:shadow-none md:pt-3 md:px-6 md:pointer-events-none"
           : "bg-white"
       )}
     >
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="flex h-16 md:h-20 items-center justify-between">
+      <div
+        className={cn(
+          "mx-auto px-6 transition-all duration-300 ease-out md:pointer-events-auto",
+          isScrolled
+            ? "max-w-6xl md:max-w-3xl lg:max-w-4xl md:rounded-full md:bg-white md:border md:border-slate-200/90 md:px-5 md:shadow-[0_10px_30px_rgba(15,23,42,0.08)]"
+            : "max-w-6xl"
+        )}
+      >
+        <div
+          className={cn(
+            "flex items-center justify-between transition-all duration-300 ease-out",
+            isScrolled ? "h-16 md:h-14" : "h-16 md:h-20"
+          )}
+        >
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="relative w-12 h-12 md:w-14 md:h-14 -ml-3 shrink-0">
+            <div
+              className={cn(
+                "relative -ml-3 shrink-0 transition-all duration-300 ease-out",
+                isScrolled ? "w-11 h-11 md:w-10 md:h-10 md:ml-0" : "w-12 h-12 md:w-14 md:h-14"
+              )}
+            >
               <Image
                 src="/logo_temp.png"
                 alt="BE Graphic Studio"
@@ -68,7 +85,12 @@ export function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-7 lg:gap-9">
+          <nav
+            className={cn(
+              "hidden md:flex items-center transition-all duration-300 ease-out",
+              isScrolled ? "gap-6 lg:gap-7" : "gap-7 lg:gap-9"
+            )}
+          >
             {navLinks.map((link) => {
               const isHash = link.path.startsWith("#");
               const isActive = !isHash && pathname === link.path;
